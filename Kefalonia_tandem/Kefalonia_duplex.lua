@@ -32,15 +32,20 @@ local dx, dy = x_ne - x_sw, y_ne - y_sw
 local length = math.sqrt(dx * dx + dy * dy)
 local sx, sy = dx / length, dy / length
 
+-- Along-strike stations of the lateral extension tips in the mesh.
+-- The origin and strike above remain tied to the original KTF endpoints.
+-- Values are the projected tips from the lateral-extension generator.
+local station_sw_tip = -39.520
+local station_ne_tip = 187.141
+
 local ktf_dip = math.rad(75.0)
 local end_taper_km = 15.0
 local bottom_depth_km = 50.0
 local bottom_taper_km = 15.0
 
 function Kefalonia_duplex:boundary(x, y, z, t)
-    local wall_tol = 1.0e-5  -- km
-
     -- Apply equal and opposite strike-parallel motion to the exterior walls.
+    -- The lateral fault extensions lie between these two x thresholds.
     if x <= -200 then
         local u = 0.5 * self.Vp * t
         return u * sx, u * sy, 0.0
@@ -51,13 +56,14 @@ function Kefalonia_duplex:boundary(x, y, z, t)
         return u * sx, u * sy, 0.0
     end
 
-    -- Apply the tapered displacement on the deep patch if it has tag 5.
+    -- Tag 5 also covers the lateral extensions and the deep fault patches.
+    -- Taper at the new outer tips so loading continues across the old joins.
     local depth = -z
     local x_ref = x - depth / math.tan(ktf_dip)
     local station = (x_ref - x_sw) * sx + (y - y_sw) * sy
 
-    local w_sw = cosine_rise(station / end_taper_km)
-    local w_ne = cosine_rise((length - station) / end_taper_km)
+    local w_sw = cosine_rise((station - station_sw_tip) / end_taper_km)
+    local w_ne = cosine_rise((station_ne_tip - station) / end_taper_km)
     local w_depth = cosine_rise(
         (bottom_depth_km - depth) / bottom_taper_km
     )
