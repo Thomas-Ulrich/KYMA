@@ -1,7 +1,7 @@
 #final_time = 56764800000
 final_time = 0.4
 #mesh_file = "Kefalonia_KTF_50km_closed_duplex_f5_curved.msh"
-mesh_file = "Kefalonia_KTF_50km_closed_duplex_2km.msh"
+mesh_file = "Kefalonia_KTF_50km_closed_duplex_5km.msh"
 lib = "Kefalonia_duplex.lua"
 scenario = "Kefalonia_duplex1"
 mode = "QDGreen"
@@ -18,12 +18,12 @@ ts_monitor_frequency=10
 
 [gf_checkpoint]
 freq_cputime = 15.0
-prefix = "GreenFunctions_2km/Kefalonia_duplex"
+prefix = "GreenFunctions_5km/Kefalonia_duplex"
 
 [ts_checkpoint]
 #load_directory = "checkpoint/last_checkpoint.1.txt" 
 freq_cputime = 10.0
 
 [fault_output]
-prefix = "output_kefalonia_duplex_2km/fault"
+prefix = "output_kefalonia_duplex_5km/fault"
 rtol = 0.1
